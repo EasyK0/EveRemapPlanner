@@ -776,7 +776,7 @@ function parseFit(text) {
   let ship = null, fitName = '';
   const types = [], unknown = [], mods = []; // mods: fitted modules and subsystems, {t, off}
   for (const line of lines) {
-    const h = line.match(/^\[([^,\]]+)(?:,\s*([^\]]*))?\]$/);
+    const h = line.match(/^\[([^,\]]+)(?:,\s*(.*))?\]$/);
     if (h) {
       const t = TYPE_BY_NAME.get(h[1].trim().toLowerCase());
       if (/^empty /i.test(h[1])) continue;
