@@ -297,3 +297,12 @@ test('fleetSkills takes the highest level any saved ship needs', () => {
   const k1 = { ...kronos, tier: 1 };
   assert.equal(E.fleetSkills([{ ...k1, cap: [[mar, 2]] }]).need.get(mar), 2);
 });
+
+test('a fit name may contain square brackets', () => {
+  for (const name of ['Test', '[PvP] Gank', 'Gank [v2]', 'a, b]', '']) {
+    const fit = E.parseFit(`[Rifter, ${name}]\n[Empty Low slot]\nGyrostabilizer II`);
+    assert.equal(fit.ship, E.parseFit('[Rifter, Test]').ship, name);
+    assert.equal(fit.fitName, name);
+    assert.equal(fit.unknown.length, 0);
+  }
+});

@@ -4,6 +4,7 @@ All notable changes to Remap Planner. Adding a new version at the top publishes 
 
 ## [Unreleased]
 
+- Fit tab: a fit whose name has square brackets, for example `[Rifter, [PvP] Gank]`, is read. Before, its ship was not recognised.
 - Fonts (Chakra Petch, IBM Plex Sans, IBM Plex Mono; SIL Open Font License 1.1) are built into the page, so it makes no request to Google Fonts and looks the same without internet. The page grows by about 460 KB.
 - Desktop app: the "window still open" ping also runs when the page is opened as `localhost:47321`, so the app no longer closes itself after about 90 s in that case.
 
