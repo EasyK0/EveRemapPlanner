@@ -44,7 +44,7 @@ Training speed in EVE is `primary + secondary / 2` skill points (SP) per minute,
 
 ### Game data
 
-The game data is part of the page: 512 skills with rank, attributes and prerequisites, 7,029 item types with the skills they need (implants and boosters included), and the CPU and powergrid values of ships, modules and fitting skills. It comes from the static data export of CCP, the maker of the game, via [`@eveshipfit/sde`](https://www.npmjs.com/package/@eveshipfit/sde). This repository has neither the script that made the extract nor the version of the export, so skills and items that are newer can be missing.
+The game data is part of the page: 512 skills with rank, attributes and prerequisites, 7,029 item types with the skills they need (implants and boosters included), and the CPU and powergrid values of ships, modules and fitting skills. It comes from the static data export of CCP, the maker of the game, via [`@eveshipfit/sde`](https://www.npmjs.com/package/@eveshipfit/sde). The data is a fixed extract, so newer skills and items can be missing. The script that made it and the version of the export are not in the repository.
 
 ## Project layout
 
