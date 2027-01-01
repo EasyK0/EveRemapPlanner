@@ -7,9 +7,8 @@ All notable changes to Remap Planner. Adding a new version at the top publishes 
 - Fit tab: a fit whose name has square brackets, for example `[Rifter, [PvP] Gank]`, is read. Before, its ship was not recognised.
 - Fonts (Chakra Petch, IBM Plex Sans, IBM Plex Mono; SIL Open Font License 1.1) are built into the page, so it makes no request to Google Fonts and looks the same without internet. The page grows by about 260 KB.
 - Desktop app: the "window still open" ping also runs when the page is opened as `localhost:47321`, so the app no longer closes itself after about 90 s in that case.
-- `docs/font-licenses.txt`: copyright notices and license text of the built-in fonts.
-- New README screenshots of the current page, with the ship profiles and the CPU and powergrid bars.
-- README: explains the problem to readers who do not play, and says how exact the results are. One remap is exact, two remaps are a heuristic; skill descriptions are loaded from the public API of the game; the Windows app also answers to `localhost:47321`; the script and version behind the game data are not in the repository.
+- Hints about skills you may already have are worded more clearly.
+- Desktop app: needs Windows 10 or newer, and its manifest now says so.
 
 ## [1.2.0] - 2026-12-09
 
