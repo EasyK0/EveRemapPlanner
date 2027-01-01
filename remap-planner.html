@@ -997,7 +997,7 @@ function fitUpgrades(fit, tier, extra) {
       unchanged: 'unchanged', now: 'do it now', after: t => 'after ' + t, levels: 'levels', copyBlock: n => 'Copy remap ' + n,
       noSecond: 'A second remap does not speed this plan up, so one is enough.', pastePlan: 'Paste a plan to see the remap.',
       reqH: 'Prerequisites a skill cannot start without', addAll: 'Add all',
-      reqHint: 'I do not know what you have already trained. If you have a skill at the required level, skip it or enter it under "Skills you already have".',
+      reqHint: 'The planner does not know which skills are already trained. If you have a skill at the required level, skip it or enter it under "Skills you already have".',
       tooLow: 'too low in plan', check: 'check', neededBy: 'needed by', andMore: n => ` and ${n} more`, have: r => 'you have ' + r + ', ', rank: 'rank',
       nothing: 'Nothing is missing. The plan has every prerequisite and the core support skills.',
       fromOne: 'Times for skills outside the plan are counted from level 1. If you already have some levels, it will be shorter.',
@@ -1036,7 +1036,7 @@ function fitUpgrades(fit, tier, extra) {
       unchanged: 'bez zmian', now: 'zrób teraz', after: t => 'po ' + t, levels: 'poziomów', copyBlock: n => 'Kopiuj remap ' + n,
       noSecond: 'Drugi remap nic tu nie przyspiesza, więc wystarczy jeden.', pastePlan: 'Wklej plan, żeby zobaczyć remap.',
       reqH: 'Wymagania, bez których skill nie wystartuje', addAll: 'Dodaj wszystkie',
-      reqHint: 'Nie wiem, co już masz wytrenowane. Jeśli masz dany skill na wymaganym poziomie, pomiń go albo wpisz w polu „Skille, które już masz”.',
+      reqHint: 'Planer nie wie, które skille są już wytrenowane. Jeśli masz dany skill na wymaganym poziomie, pomiń go albo wpisz w polu „Skille, które już masz”.',
       tooLow: 'za nisko w planie', check: 'sprawdź', neededBy: 'wymaga go', andMore: n => ` i ${n} innych`, have: r => 'masz ' + r + ', ', rank: 'ranga',
       nothing: 'Niczego nie brakuje. Plan ma wszystkie wymagania i podstawowe skille wspierające.',
       fromOne: 'Czasy przy skillach spoza planu liczone od poziomu 1. Jeśli masz już część poziomów, wyjdzie krócej.',
@@ -1057,7 +1057,7 @@ function fitUpgrades(fit, tier, extra) {
       fitSgHint: 'Kliknij +, żeby dodać skill do tego fitu, albo − na liście wyżej, żeby go obniżyć. Zmiany znikają po wklejeniu innego fitu.', clearAdded: 'Cofnij zmiany', lower: r => 'Obniż do ' + r, raise: r => 'Podnieś do ' + r, loweredFrom: r => 'obniżone z ' + r,
       cantLower: (r, by) => `Nie da się zejść poniżej ${r}: wymaga tego ${by}`,
       addedT: s => 'Dodano ' + s, raceLbl: 'Skille startowe nowej postaci', auto: 'Auto', off: 'Wyłącz',
-      raceInfo: (r, n, a) => `${a ? 'Rozpoznano z planu: ' : ''}${r}, ${n} skilli startowych liczę jako wytrenowane (tylko dla skilli spoza planu).`, raceOff: 'Skille startowe są pomijane.', raceCommon: n => `W planie nie ma rasy, więc jako wytrenowane liczę tylko ${n} skilli, z którymi startuje każda rasa.`, addedReq: 'Dodano wymagania', switchTo: 'English', switchAria: 'Switch to English', locale: 'pl-PL',
+      raceInfo: (r, n, a) => `${a ? 'Rozpoznano z planu: ' : ''}${r}, ${n} skilli startowych liczy się jako wytrenowane (tylko dla skilli spoza planu).`, raceOff: 'Skille startowe są pomijane.', raceCommon: n => `W planie nie ma rasy, więc jako wytrenowane liczy się tylko ${n} skilli, z którymi startuje każda rasa.`, addedReq: 'Dodano wymagania', switchTo: 'English', switchAria: 'Switch to English', locale: 'pl-PL',
     },
   };
   const store = {
