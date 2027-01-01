@@ -18,8 +18,8 @@ Paste a skill plan or a ship setup (a "fit") and you get the remaps, the trainin
 
 - **One remap, exact.** Tries every valid attribute distribution (2,885 of them) and takes the fastest.
 - **Two remaps, heuristic.** Decides which skills go before and after the second remap, without ever training a skill before its prerequisites. The result is not guaranteed to be the fastest possible, see [How it works](#how-it-works).
-- **Implants.** Counts with +0 to +5 implants, items that raise all five attributes.
-- **Queue order.** Shortest skills first, prerequisites always earlier, and Cybernetics (the skill that implants need) before everything else.
+- **Implants.** Counts with a full set of +0 to +5 implants, items that each raise one of the five attributes.
+- **Queue order.** Shortest skills first, prerequisites always earlier, and Cybernetics (the skill that implants need) first, right after its own prerequisites.
 - **Missing skills.** Lists prerequisites the plan forgot and suggests support skills (navigation, drones and so on), each one click away from the plan.
 - **Fit → skills.** Paste a fit in the EFT text format (from the game or the fitting tool Pyfa) and get the skills it needs at three levels: *Minimum*, *Good* or *Elite*. Suggested support skills for the fit are one click away too.
 - **CPU and powergrid.** Shows whether the ship has enough of the two resources that its modules use up, and adds the skills that are missing for it.
