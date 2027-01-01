@@ -8,6 +8,7 @@ All notable changes to Remap Planner. Adding a new version at the top publishes 
 - Fonts (Chakra Petch, IBM Plex Sans, IBM Plex Mono; SIL Open Font License 1.1) are built into the page, so it makes no request to Google Fonts and looks the same without internet. The page grows by about 460 KB.
 - Desktop app: the "window still open" ping also runs when the page is opened as `localhost:47321`, so the app no longer closes itself after about 90 s in that case.
 - `docs/font-licenses.txt`: copyright notices and license text of the built-in fonts.
+- New README screenshots of the current page, with the ship profiles and the CPU and powergrid bars.
 
 ## [1.2.0] - 2026-12-09
 
