@@ -68,4 +68,4 @@ The page carries its own copy of the engine, so after changing `engine.js`, copy
 
 ## License
 
-[MIT](LICENSE). EVE Online and all related data are the property of CCP hf. This project is not affiliated with or endorsed by CCP.
+[MIT](LICENSE). The fonts built into the page (Chakra Petch, IBM Plex Sans and IBM Plex Mono) are under the SIL Open Font License 1.1, see [docs/font-licenses.txt](docs/font-licenses.txt). EVE Online and all related data are the property of CCP hf. This project is not affiliated with or endorsed by CCP.
