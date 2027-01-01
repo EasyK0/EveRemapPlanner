@@ -1487,7 +1487,7 @@ function fitUpgrades(fit, tier, extra) {
 if (location.port === '47321' && (location.hostname === '127.0.0.1' || location.hostname === 'localhost')) {
   const ping = () => fetch('/ping', { cache: 'no-store' }).catch(() => {});
   ping(); setInterval(ping, 5000);
-  addEventListener('pagehide', () => { try { navigator.sendBeacon('/bye'); } catch (e) {} });
+  addEventListener('pagehide', () => { navigator.sendBeacon('/bye'); });
 }
 </script>
 
