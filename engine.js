@@ -117,7 +117,7 @@ function closure(items, w) {
   return items.map((_, i) => !!seen[i]);
 }
 
-function pureRemap(p, s) { const a = { P: 17, M: 17, W: 17, I: 17, C: 17 }; a[p] = 27; if (s !== p) a[s] = 21; else a[p] = 27; return a; }
+function pureRemap(p, s) { const a = { P: 17, M: 17, W: 17, I: 17, C: 17 }; a[p] = 27; if (s !== p) a[s] = 21; return a; }
 const sameA = (x, y) => ATTRS.every(k => x[k] === y[k]);
 
 function bestTwo(items, imp) {
@@ -264,11 +264,11 @@ const RULES = [
 ];
 
 // Returns [{rule, rows:[{sk, lvl, from, why}]}] with only what the plan is missing.
-// planObj needs planned (Map with skill ids as keys), levelOf(id) and items; the Fit tab passes the fit's skills.
+// planObj needs planned (Map with skill ids as keys) and levelOf(id); the Fit tab passes the fit's skills.
 function suggestions(planObj) {
   const names = new Set(), groups = new Set();
   for (const id of planObj.planned.keys()) { const sk = BY_ID.get(id); names.add(sk.name); groups.add(sk.group); }
-  const ctx = { names, groups, items: planObj.items.length };
+  const ctx = { names, groups };
   const seen = new Set(), out = [];
   for (const r of RULES) {
     if (!r.when(ctx)) continue;
@@ -454,7 +454,7 @@ function fitSkills(fit, tier, extra) {
     // Support skills from the same rules as the plan, matched to the skills the fit needs.
     const names = new Set([...need.keys()].map(id => BY_ID.get(id).name));
     const groups = new Set([...need.keys()].map(id => BY_ID.get(id).group));
-    const ctx = { names, groups, items: 1 };
+    const ctx = { names, groups };
     for (const r of RULES) {
       if (r.suggestOnly || !r.when(ctx)) continue; // suggestOnly: offered at the bottom, never added by Good/Elite
       for (const [n, l] of (typeof r.add === 'function' ? r.add(ctx) : r.add)) {
@@ -535,4 +535,4 @@ function fitUpgrades(fit, tier, extra) {
   return out;
 }
 
-if (typeof module !== 'undefined') module.exports = { fitResources, fitFitting, fitsAt, fleetSkills, fitFloors, fitCapped, stepTo, planText, parseFit, fitSkills, fitUpgrades, TYPE_BY_NAME, suggestions, RULES, parseList, buildPlan, plan, bestRemap, fmtDur, BY_ID, BY_NAME, skillByName, spFor, rateOf, REMAPS, ATTRS };
+if (typeof module !== 'undefined') module.exports = { fitResources, fleetSkills, fitFloors, fitCapped, stepTo, planText, parseFit, fitSkills, fitUpgrades, suggestions, parseList, buildPlan, plan, bestRemap, fmtDur, BY_ID, skillByName, REMAPS, ATTRS };

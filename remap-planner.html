@@ -552,7 +552,7 @@ function closure(items, w) {
   return items.map((_, i) => !!seen[i]);
 }
 
-function pureRemap(p, s) { const a = { P: 17, M: 17, W: 17, I: 17, C: 17 }; a[p] = 27; if (s !== p) a[s] = 21; else a[p] = 27; return a; }
+function pureRemap(p, s) { const a = { P: 17, M: 17, W: 17, I: 17, C: 17 }; a[p] = 27; if (s !== p) a[s] = 21; return a; }
 const sameA = (x, y) => ATTRS.every(k => x[k] === y[k]);
 
 function bestTwo(items, imp) {
@@ -699,11 +699,11 @@ const RULES = [
 ];
 
 // Returns [{rule, rows:[{sk, lvl, from, why}]}] with only what the plan is missing.
-// planObj needs planned (Map with skill ids as keys), levelOf(id) and items; the Fit tab passes the fit's skills.
+// planObj needs planned (Map with skill ids as keys) and levelOf(id); the Fit tab passes the fit's skills.
 function suggestions(planObj) {
   const names = new Set(), groups = new Set();
   for (const id of planObj.planned.keys()) { const sk = BY_ID.get(id); names.add(sk.name); groups.add(sk.group); }
-  const ctx = { names, groups, items: planObj.items.length };
+  const ctx = { names, groups };
   const seen = new Set(), out = [];
   for (const r of RULES) {
     if (!r.when(ctx)) continue;
@@ -889,7 +889,7 @@ function fitSkills(fit, tier, extra) {
     // Support skills from the same rules as the plan, matched to the skills the fit needs.
     const names = new Set([...need.keys()].map(id => BY_ID.get(id).name));
     const groups = new Set([...need.keys()].map(id => BY_ID.get(id).group));
-    const ctx = { names, groups, items: 1 };
+    const ctx = { names, groups };
     for (const r of RULES) {
       if (r.suggestOnly || !r.when(ctx)) continue; // suggestOnly: offered at the bottom, never added by Good/Elite
       for (const [n, l] of (typeof r.add === 'function' ? r.add(ctx) : r.add)) {
@@ -969,8 +969,6 @@ function fitUpgrades(fit, tier, extra) {
   }
   return out;
 }
-
-if (typeof module !== 'undefined') module.exports = { planText, parseFit, fitSkills, TYPE_BY_NAME, suggestions, RULES, parseList, buildPlan, plan, bestRemap, fmtDur, BY_ID, BY_NAME, skillByName, spFor, rateOf, REMAPS, ATTRS };
 
 </script>
 <script>
@@ -1330,7 +1328,7 @@ if (typeof module !== 'undefined') module.exports = { planText, parseFit, fitSki
     const sgRow = r => `<div class="sg-row"><button type="button" class="plus" data-fadd="${r.sk.id}:${r.lvl}" aria-label="+ ${esc(r.sk.name)}">+</button>
         <div class="nm"><span class="skn" data-sk="${r.sk.id}">${esc(r.sk.name)}</span> <span style="font-family:var(--f-mono);color:var(--accent)">${ROM[r.lvl]}</span>${lvbar(r.from - 1, r.lvl)}<small>${r.from > 1 ? L.have(ROM[r.from - 1]) : ''}${SHORT[r.sk.p]}/${SHORT[r.sk.s]}, ${L.rank} ${r.sk.rank}</small></div>
         <span class="tm">+${fmtDur(tFor(r.sk, r.from, r.lvl))}</span></div>`;
-    for (const g of suggestions({ planned: need, levelOf: lvlOf, items: [] })) {
+    for (const g of suggestions({ planned: need, levelOf: lvlOf })) {
       sg += `<div class="sg-group"><div class="sg-head"><span class="t">${esc(g.rule.label[state.lang])}</span><span class="w">${esc(g.rule.why[state.lang])}</span></div>`;
       for (const r of [...g.rows].sort((a, b) => tFor(a.sk, a.from, a.lvl) - tFor(b.sk, b.from, b.lvl))) { seen.add(r.sk.id); sg += sgRow(r); }
       sg += '</div>';

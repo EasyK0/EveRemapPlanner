@@ -161,7 +161,7 @@ test('fitSkills adds skills picked from the suggestions with their prerequisites
   for (const [r, rl] of sk.req) assert.ok(need.get(r).lvl >= rl);
   // the suggestions for the fit no longer offer it
   const lvl = id => (need.has(id) ? need.get(id).lvl : 0);
-  const rows = E.suggestions({ planned: need, levelOf: lvl, items: [] }).flatMap(g => g.rows.map(r => r.sk.name));
+  const rows = E.suggestions({ planned: need, levelOf: lvl }).flatMap(g => g.rows.map(r => r.sk.name));
   assert.ok(!rows.includes('Surgical Strike'));
   assert.ok(rows.length > 0);
 });
@@ -226,7 +226,7 @@ test('Micro Jump Drive Operation is suggested for ships but not added by Good or
     const need = E.fitSkills(fit, tier);
     assert.ok(!need.has(mjd));
     const lvl = id => (need.has(id) ? need.get(id).lvl : 0);
-    const rows = E.suggestions({ planned: need, levelOf: lvl, items: [] }).flatMap(g => g.rows);
+    const rows = E.suggestions({ planned: need, levelOf: lvl }).flatMap(g => g.rows);
     assert.equal(rows.find(r => r.sk.id === mjd).lvl, 4);
   }
 });
