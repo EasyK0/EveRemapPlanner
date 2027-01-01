@@ -4,33 +4,47 @@
 [![Release](https://img.shields.io/github/v/release/EasyK0/EveRemapPlanner)](https://github.com/EasyK0/EveRemapPlanner/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-A skill-plan optimizer for EVE Online. Paste a skill plan or a ship fit and it finds the attribute remap that trains the plan fastest, orders the queue, and catches missing prerequisites. Everything runs in your browser: no server, no account, no tracking.
+In the online space game EVE Online, skills train in real time, and a long list of them can take months. Five character attributes decide the speed, and a player can redistribute their points only now and then (a "remap"). This tool takes the list of skills a player wants and searches for the distribution that finishes it soonest. That is an optimization problem with prerequisites: many skills can only start after others, so they cannot be split freely between two remaps.
 
-**[Live demo](https://easyk0.github.io/EveRemapPlanner/)**: open it and paste a plan from the game.
+Paste a skill plan or a ship setup (a "fit") and you get the remaps, the training order and the prerequisites that are missing. The calculation runs in your browser, without an account or tracking. The page uses the internet for one thing: when you point at a skill, its description is loaded from the public API of the game.
 
-![Plan & Remap view](docs/planner.png)
+**[Live demo](https://easyk0.github.io/EveRemapPlanner/)**: it opens with a sample plan, and you can paste your own from the game.
+
+![Plan and remap tab: the plan on the left, two remaps and the saved time on the right](docs/planner.png)
+
+*The sample plan with two remaps and +3 implants: 67 days instead of 81.*
 
 ## Features
 
-- **Optimal remap.** Searches every valid attribute distribution (2,885 of them) for 0, 1 or 2 remaps, with +0 to +5 implants.
-- **Two-remap split.** Decides which skills go before and after the second remap, without ever training a skill before its prerequisites.
-- **Smart queue order.** Shortest skills first, prerequisites always earlier, and Cybernetics first so implants can go in as soon as possible.
-- **Missing skills.** Lists prerequisites the plan forgot and suggests support skills (fitting, capacitor, drones and so on), each one click away from the plan.
-- **Fit → skills.** Paste an EFT fit (from the game or Pyfa) and get the skills it needs at three levels: *Minimum*, *Good* or *Elite*. Suggested support skills for the fit are one click away too.
+- **One remap, exact.** Tries every valid attribute distribution (2,885 of them) and takes the fastest.
+- **Two remaps, heuristic.** Decides which skills go before and after the second remap, without ever training a skill before its prerequisites. The result is not guaranteed to be the fastest possible, see [How it works](#how-it-works).
+- **Implants.** Counts with +0 to +5 implants, items that raise all five attributes.
+- **Queue order.** Shortest skills first, prerequisites always earlier, and Cybernetics (the skill that implants need) before everything else.
+- **Missing skills.** Lists prerequisites the plan forgot and suggests support skills (navigation, drones and so on), each one click away from the plan.
+- **Fit → skills.** Paste a fit in the EFT text format (from the game or the fitting tool Pyfa) and get the skills it needs at three levels: *Minimum*, *Good* or *Elite*. Suggested support skills for the fit are one click away too.
+- **CPU and powergrid.** Shows whether the ship has enough of the two resources that its modules use up, and adds the skills that are missing for it.
+- **Ship profiles.** Keeps several fits and can put the skills for all of them into one plan.
 - **Back to the game.** One click copies the result in the in-game skill plan format.
 - English and Polish UI. Inputs are kept in `localStorage`.
 
-![Fit → Skills view](docs/fit.png)
+![Fit tab: a ship fit on the left, its CPU and powergrid and the skills it needs on the right](docs/fit.png)
+
+## Technologies
+
+Plain JavaScript, HTML and CSS, with no packages and no build step. The optional Windows app is written in Go with the standard library. The tests use the test runners of Node.js and Go and run in GitHub Actions.
 
 ## How it works
 
-Training speed in EVE is `primary + secondary / 2` SP per minute, so a plan's total time is a sum over skills of `SP / rate(attributes)`.
+Training speed in EVE is `primary + secondary / 2` skill points (SP) per minute, so a plan's total time is a sum over skills of `SP / rate(attributes)`.
 
-1. **One remap.** Skills that share an attribute pair and implant bonus are merged, so the cost of each candidate distribution is one pass over a handful of groups. With 2,885 candidates, an exhaustive search is instant and exact.
-2. **Two remaps.** This is an alternating optimization. Given two remaps `A` and `B`, each skill gets a weight `time(B) − time(A)`. The best set of skills to train under `A` has to be *closed under prerequisites*: you can't train a skill under remap 1 if its prerequisite waits for remap 2. That is a **maximum-weight closure** problem, solved exactly with a min-cut (Dinic's algorithm). The remaps are then re-fitted to their new skill sets, and the steps repeat until the total stops improving. Several starting pairs are tried.
-3. **Ordering.** Within each remap block, a greedy topological sort picks the shortest skill that is ready to train.
+1. **One remap.** Skills that share an attribute pair and implant bonus are merged, so the cost of each candidate distribution is one pass over a handful of groups. That makes it cheap to try all 2,885 candidates, and the result is exact. (`bestRemap` in [`engine.js`](engine.js))
+2. **Two remaps.** This is an alternating optimization. Given two remaps `A` and `B`, each skill gets a weight `time(B) − time(A)`. The best set of skills to train under `A` has to be *closed under prerequisites*: you can't train a skill under remap 1 if its prerequisite waits for remap 2. That is a **maximum-weight closure** problem, solved exactly with a min-cut (Dinic's algorithm). The remaps are then re-fitted to their new skill sets, and the steps repeat until the total stops improving. Each step is exact for itself, but the whole is a heuristic: it can stop at a local optimum. Several starting pairs are tried to make that less likely. (`closure` and `bestTwo`)
+3. **Ordering.** Within each remap block, a greedy topological sort picks the shortest skill that is ready to train. (`orderBlock`)
+4. **Fits.** The CPU and powergrid of a fit are added up with the bonuses of the ship, skills, rigs and implants. If the ship has too little, the skills that help are raised step by step, each time the one with the most effect for its skill points. (`fitResources` and `fitFitting`)
 
-Skill data (ranks, attributes, prerequisites for 512 skills and 7,029 item types, implants and boosters included, and the CPU and powergrid dogma for ships, modules and fitting skills) comes from CCP's static data export via [`@eveshipfit/sde`](https://www.npmjs.com/package/@eveshipfit/sde).
+### Game data
+
+The game data is part of the page: 512 skills with rank, attributes and prerequisites, 7,029 item types with the skills they need (implants and boosters included), and the CPU and powergrid values of ships, modules and fitting skills. It comes from the static data export of CCP, the maker of the game, via [`@eveshipfit/sde`](https://www.npmjs.com/package/@eveshipfit/sde). This repository has neither the script that made the extract nor the version of the export, so skills and items that are newer can be missing.
 
 ## Project layout
 
@@ -44,7 +58,7 @@ Skill data (ranks, attributes, prerequisites for 512 skills and 7,029 item types
 ## Running
 
 - **Browser:** open `remap-planner.html`, or use the [live demo](https://easyk0.github.io/EveRemapPlanner/).
-- **Windows app:** download `EveRemapPlanner.exe` from [Releases](https://github.com/EasyK0/EveRemapPlanner/releases), or build it:
+- **Windows app:** download `EveRemapPlanner.exe` from [Releases](https://github.com/EasyK0/EveRemapPlanner/releases), or build it. That needs Go 1.24 or newer, a POSIX shell such as Git Bash, and the `bin` folder of `go env GOPATH` in your `PATH`:
 
   ```sh
   cd exe-src
@@ -54,7 +68,15 @@ Skill data (ranks, attributes, prerequisites for 512 skills and 7,029 item types
   GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags "-H windowsgui -s -w" -o EveRemapPlanner.exe .
   ```
 
-  The wrapper only answers requests addressed to `127.0.0.1:47321`, which blocks DNS-rebinding attacks. It exits when the window closes.
+  The app answers only requests addressed to `127.0.0.1:47321` or `localhost:47321`, which stops DNS rebinding, and refuses requests that other websites send ([`exe-src/guard.go`](exe-src/guard.go)). It exits when the window closes.
+
+## Usage
+
+1. Paste a skill plan into the box on the left, one skill with its level per line, for example `Gunnery 5`.
+2. Choose how many remaps you want to use and which implants you have, and enter your current attributes.
+3. Copy the queue back into a skill plan in the game. With two remaps, each part has its own copy button.
+
+For a ship, open the tab "Fit → skills", paste the fit and choose a level. "Optimise remap" sends its skills to the first tab.
 
 ## Tests
 
@@ -65,6 +87,8 @@ node --test tests/engine.test.js
 ```
 
 The page carries its own copy of the engine, so after changing `engine.js`, copy it into `remap-planner.html` too. A test fails if the two differ.
+
+GitHub Actions also runs `go test .` in `exe-src`, which covers the request filter of the Windows app, and builds the app.
 
 ## License
 

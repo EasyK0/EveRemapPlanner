@@ -9,6 +9,7 @@ All notable changes to Remap Planner. Adding a new version at the top publishes 
 - Desktop app: the "window still open" ping also runs when the page is opened as `localhost:47321`, so the app no longer closes itself after about 90 s in that case.
 - `docs/font-licenses.txt`: copyright notices and license text of the built-in fonts.
 - New README screenshots of the current page, with the ship profiles and the CPU and powergrid bars.
+- README: explains the problem to readers who do not play, and corrects claims that were too strong. One remap is exact, two remaps are a heuristic; skill descriptions are loaded from the public API of the game; the Windows app also answers to `localhost:47321`; the script and version behind the game data are not in the repository.
 
 ## [1.2.0] - 2026-12-09
 
