@@ -4,6 +4,8 @@ All notable changes to Remap Planner. Adding a new version at the top publishes 
 
 ## [Unreleased]
 
+- Game data of 17 December 2026 (game build 3857798): 101 new items, such as the Oracle Navy Issue, the Herald and the Cryonic modules, and the skill Synchronization Rigging. Eight heavy fighters need one more skill than before.
+- `tools/build-data.mjs` writes the game data into the page from the npm package `@eveshipfit/sde`, so it can be updated.
 - Fit tab: a fit whose name has square brackets, for example `[Rifter, [PvP] Gank]`, is read. Before, its ship was not recognised.
 - Fonts (Chakra Petch, IBM Plex Sans, IBM Plex Mono; SIL Open Font License 1.1) are built into the page, so it makes no request to Google Fonts and looks the same without internet. The page grows by about 260 KB.
 - Desktop app: the "window still open" ping also runs when the page is opened as `localhost:47321`, so the app no longer closes itself after about 90 s in that case.

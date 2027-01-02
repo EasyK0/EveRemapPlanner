@@ -56,7 +56,15 @@ Two remaps are found by alternating optimization. Given two remaps `A` and `B`, 
 
 The code is plain JavaScript, HTML and CSS, with no packages and no build step. The Windows app is written in Go with the standard library.
 
-The game data is part of the page: 512 skills, 7,029 item types with the skills they need, and the CPU and powergrid values. It comes from the static data export of CCP, the maker of the game, via [`@eveshipfit/sde`](https://www.npmjs.com/package/@eveshipfit/sde). The data is a fixed extract, so newer skills and items can be missing. The script that made it and the version of the export are not in the repository.
+The game data is part of the page: 513 skills, 7,128 item types with the skills they need, and the CPU and powergrid values. It comes from the static data export of CCP, the maker of the game, via [`@eveshipfit/sde`](https://www.npmjs.com/package/@eveshipfit/sde). The data is a fixed extract, now from version 16.3857798.4 of that package (game build 3857798, 17 December 2026), so newer skills and items can be missing. [`tools/build-data.mjs`](tools/build-data.mjs) writes it into the page; to update it:
+
+```sh
+npm pack @eveshipfit/sde
+tar -xzf eveshipfit-sde-*.tgz package/dist/sde.dat
+node tools/build-data.mjs package/dist/sde.dat
+```
+
+Only the list of skills a new character starts with is kept by hand.
 
 ## Tests
 
